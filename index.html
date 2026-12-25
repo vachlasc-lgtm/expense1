@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Έξοδα Έργων</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Έξοδα Έργων</h1>
+<form id="form">
+<label>Τύπος<select id="type"><option>Έξοδο</option><option>Έσοδο</option></select></label>
+<label>Έργο<select id="project"></select></label>
+<label>Κατηγορία<select id="category"></select></label>
+<label>Ημερομηνία<input type="date" id="date" required></label>
+<label>Αιτιολογία<input type="text" id="desc"></label>
+<label>Ποσό €<input type="number" id="amount" step="0.01" min="0.01" inputmode="decimal" required></label>
+<button>Προσθήκη</button>
+</form>
+<section class="bar">
+<select id="fProject" aria-label="Φίλτρο έργου"></select>
+<select id="fCategory" aria-label="Φίλτρο κατηγορίας"></select>
+<button id="addProject" type="button">Νέο έργο</button>
+<button id="export" type="button">Εξαγωγή σε Excel</button>
+</section>
+<section class="totals">
+<div>Έσοδα<b id="tIn"></b></div>
+<div>Έξοδα<b id="tOut"></b></div>
+<div>Υπόλοιπο<b id="tBal"></b></div>
+</section>
+<div class="wrap">
+<table>
+<thead><tr><th>Τύπος</th><th>Έργο</th><th>Κατηγορία</th><th>Ημ/νία</th><th>Αιτιολογία</th><th>Ποσό</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
